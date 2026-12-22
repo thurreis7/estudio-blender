@@ -65,7 +65,7 @@ class NovoProjeto(unittest.TestCase):
             cfg = os.path.join(raiz, ".claude", "settings.json")
             with open(cfg, "w", encoding="utf-8") as f:
                 json.dump({"env": {"X": "1"}, "enabledPlugins": {"outro@loja": True}}, f)
-            r = self.rodar(raiz, "--nome", "Teste", "--porte", "G")
+            r = self.rodar(raiz, "--nome", "Teste", "--porte", "G", "--ligar-plugin")
             self.assertEqual(r.returncode, 0, r.stderr)
             alvo = os.path.join(raiz, "3d")
             for arq in ("CLAUDE.md", "PROJETO.md", "CRONOGRAMA.md", "partes.json", "ferramentas/ciclo.py"):
@@ -80,6 +80,11 @@ class NovoProjeto(unittest.TestCase):
             self.assertNotEqual(self.rodar(raiz).returncode, 0)
             with open(os.path.join(alvo, "PROJETO.md"), encoding="utf-8") as f:
                 self.assertEqual(f.read(), "meu texto")
+
+    def test_sem_ligar_plugin_nao_mexe_na_configuracao(self):
+        with tempfile.TemporaryDirectory() as raiz:
+            self.assertEqual(self.rodar(raiz).returncode, 0)
+            self.assertFalse(os.path.exists(os.path.join(raiz, ".claude")))
 
 
 if __name__ == "__main__":

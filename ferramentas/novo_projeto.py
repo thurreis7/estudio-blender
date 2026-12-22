@@ -1,8 +1,9 @@
-"""Cria a pasta 3d/ dentro de um projeto seu e liga o plugin so naquele projeto.
+"""Cria a pasta 3d/ dentro de um projeto seu.
 
 Uso: python ferramentas/novo_projeto.py C:\\dev\\meu-projeto --nome "Monitor" --porte P
 Porte: P (1 objeto), M (objeto complexo ou personagem), G (cena, filme ou varios objetos).
 Nao sobrescreve uma pasta 3d/ que ja exista. --atualizar troca apenas as ferramentas.
+--ligar-plugin grava o plugin no projeto; so precisa onde ele nao esta instalado globalmente.
 """
 import argparse
 import datetime
@@ -12,7 +13,7 @@ import shutil
 import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO = "nexclin/estudio-blender"
+REPO = "thurreis7/estudio-blender"
 FERRAMENTAS = ("bl.py", "validar_partes.py", "apoio.py", "ciclo.py", "cena.py", "exportar.py")
 
 
@@ -44,6 +45,7 @@ def main():
     ap.add_argument("--nome", default="Projeto 3D")
     ap.add_argument("--porte", choices=["P", "M", "G"], default="P")
     ap.add_argument("--atualizar", action="store_true")
+    ap.add_argument("--ligar-plugin", action="store_true")
     a = ap.parse_args()
     projeto = os.path.abspath(a.projeto)
     if not os.path.isdir(projeto):
@@ -57,7 +59,8 @@ def main():
         return
     if os.path.exists(alvo):
         sys.exit(f"Ja existe {alvo}. Use --atualizar para trocar so as ferramentas.")
-    ligar_plugin(projeto)
+    if a.ligar_plugin:
+        ligar_plugin(projeto)
     for d in ("partes", "ref", "previas", "saida"):
         os.makedirs(os.path.join(alvo, d))
     copiar_ferramentas(alvo)
@@ -71,7 +74,7 @@ def main():
             texto = texto.replace(de, para)
         with open(os.path.join(alvo, destino), "w", encoding="utf-8", newline="\n") as f:
             f.write(texto)
-    print(f"Pronto: {alvo}\nAbra o Claude Code em {projeto}, aceite o plugin e escreva:\n"
+    print(f"Pronto: {alvo}\nAbra o Claude Code em {projeto} e escreva:\n"
           "  /estudio-blender:estudio-blender vamos comecar o projeto em 3d/")
 
 

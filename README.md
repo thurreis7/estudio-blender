@@ -20,14 +20,26 @@ O monitor acima foi feito inteiro por este repositório, sem modelo baixado. O c
 Precisa de [Blender 5.x](https://www.blender.org/download/), Python 3.10+ e Claude Code. O ffmpeg é opcional, para vídeo.
 
 ```powershell
-gh repo clone nexclin/estudio-blender C:\dev\estudio-blender
+gh repo clone thurreis7/estudio-blender C:\dev\estudio-blender
 ```
+
+Instale uma vez, para valer em todas as pastas:
+
+```powershell
+claude plugin marketplace add C:\dev\estudio-blender
+```
+
+```powershell
+claude plugin install estudio-blender@estudio-blender --scope user
+```
+
+Em cada projeto que precisar de 3D:
 
 ```powershell
 python C:\dev\estudio-blender\ferramentas\novo_projeto.py C:\dev\meu-projeto --nome "Meu objeto" --porte P
 ```
 
-Isso cria a pasta `3d/` no projeto e liga o plugin **só ali**. Abra o Claude Code na pasta do projeto, aceite o plugin e escreva:
+Isso cria a pasta `3d/` no projeto. Abra o Claude Code na pasta do projeto e escreva:
 
 ```
 /estudio-blender:estudio-blender quero um [objeto] para [site/jogo/vídeo/impressão]. Ele tem [medida real].
