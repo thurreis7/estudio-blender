@@ -1,0 +1,9 @@
+{
+  "projeto": "{{NOME}}",
+  "tamanho_total_cm": [10, 10, 7],
+  "orcamento_tris": 20000,
+  "partes": [
+    {"nome": "base", "tamanho_cm": [10, 10, 2], "posicao_cm": [0, 0, 0], "cor": "#3A3F47", "material": "plastico_fosco", "prende_em": "chao"},
+    {"nome": "torre", "tamanho_cm": [4, 4, 5], "posicao_cm": [0, 0, 2], "cor": "#C9CED4", "material": "metal_escovado", "prende_em": "base", "encaixe_cm": 0, "eixo_explosao": [0, 0, 1]}
+  ]
+}

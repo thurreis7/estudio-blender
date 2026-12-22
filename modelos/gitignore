@@ -1,0 +1,4 @@
+previas/
+saida/**/quadros/
+*.blend1
+__pycache__/

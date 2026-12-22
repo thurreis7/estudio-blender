@@ -1,0 +1,8 @@
+{
+  "name": "estudio-blender",
+  "description": "Estúdio 3D com Claude Code e Blender",
+  "owner": { "name": "Arthur" },
+  "plugins": [
+    { "name": "estudio-blender", "source": "./", "description": "Diretor, 6 agentes, cronograma e scripts para criar 3D no Blender" }
+  ]
+}

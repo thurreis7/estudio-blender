@@ -1,0 +1,7 @@
+{
+  "name": "estudio-blender",
+  "version": "1.0.0",
+  "description": "Estúdio 3D com Claude Code e Blender: diretor, 6 agentes, cronograma com portões de aprovação e scripts que medem a montagem.",
+  "author": { "name": "Arthur" },
+  "keywords": ["blender", "3d", "agentes", "game-assets", "render"]
+}
