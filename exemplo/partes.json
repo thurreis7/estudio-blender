@@ -1,0 +1,14 @@
+{
+  "projeto": "Monitor de sinais vitais",
+  "tamanho_total_cm": [28, 16, 25],
+  "orcamento_tris": 20000,
+  "partes": [
+    {"nome": "base", "tamanho_cm": [22, 16, 2], "posicao_cm": [0, 0, 0], "cor": "#3A3F47", "material": "borracha", "prende_em": "chao"},
+    {"nome": "corpo", "tamanho_cm": [28, 12, 20], "posicao_cm": [0, 0, 2], "cor": "#E8ECEF", "material": "plastico_fosco", "prende_em": "base", "eixo_explosao": [0, 0, 1]},
+    {"nome": "tela", "tamanho_cm": [19, 0.6, 14], "posicao_cm": [-3, -5.7, 5], "cor": "#0B1B2B", "material": "plastico_brilho", "prende_em": "corpo", "eixo_explosao": [0, -1, 0]},
+    {"nome": "ondas", "tamanho_cm": [16, 0.2, 9], "posicao_cm": [-3, -6.1, 7.5], "cor": "#37E0B0", "material": "luz", "prende_em": "tela", "eixo_explosao": [0, -1, 0]},
+    {"nome": "botao_giro", "tamanho_cm": [3.6, 1.6, 3.6], "posicao_cm": [10.2, -6.8, 5.5], "cor": "#C9CED4", "material": "metal_escovado", "prende_em": "corpo", "eixo_explosao": [0, -1, 0]},
+    {"nome": "teclas", "tamanho_cm": [3, 0.6, 7], "posicao_cm": [10.2, -6.3, 11.5], "cor": "#2F7DD1", "material": "plastico_fosco", "prende_em": "corpo", "eixo_explosao": [0, -1, 0]},
+    {"nome": "alca", "tamanho_cm": [16, 2.4, 3], "posicao_cm": [0, 0, 22], "cor": "#3A3F47", "material": "borracha", "prende_em": "corpo", "eixo_explosao": [0, 0, 1]}
+  ]
+}
